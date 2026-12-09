@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1b3430">
+    <meta name="description" content="在咖啡店、车站和初次见面的情景中练习日语口语。">
+    <title>日语口语练习室</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+      <symbol id="icon-cafe" viewBox="0 0 24 24">
+        <path d="M4 7h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V7Zm13 1h2a2 2 0 0 1 0 4h-2M3 21h15M8 4V2m5 2V2"/>
+      </symbol>
+      <symbol id="icon-train" viewBox="0 0 24 24">
+        <rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 11h14M12 3v8M8 15h.01M16 15h.01M8 18l-2 3m10-3 2 3"/>
+      </symbol>
+      <symbol id="icon-person" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="4"/><path d="M4 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2"/>
+      </symbol>
+      <symbol id="icon-sound" viewBox="0 0 24 24">
+        <path d="M3 9v6h4l5 4V5L7 9H3Zm13 0a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/>
+      </symbol>
+      <symbol id="icon-mic" viewBox="0 0 24 24">
+        <rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3m-3 0h6"/>
+      </symbol>
+      <symbol id="icon-reset" viewBox="0 0 24 24">
+        <path d="M3 12a9 9 0 1 1 3 6.7M3 6v6h6"/>
+      </symbol>
+      <symbol id="icon-send" viewBox="0 0 24 24">
+        <path d="M4 12h15m-6-6 6 6-6 6"/>
+      </symbol>
+    </svg>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="场景与运行模式">
+        <a class="brand" href="./" aria-label="日语口语练习室首页">
+          <span class="brand-mark" lang="ja" aria-hidden="true">話</span>
+          <span class="brand-copy"><strong>日语口语练习室</strong><small lang="ja">日本語会話</small></span>
+        </a>
+        <p class="sidebar-label" id="scenario-label">练习场景</p>
+        <div class="scenario-list" role="group" aria-labelledby="scenario-label">
+          <button type="button" class="scenario-button" data-scenario="cafe" aria-pressed="true">
+            <span class="scenario-icon"><svg class="icon" aria-hidden="true"><use href="#icon-cafe"></use></svg></span>
+            <span class="scenario-copy"><strong>咖啡店点单</strong><small lang="ja">カフェで注文</small></span>
+          </button>
+          <button type="button" class="scenario-button" data-scenario="travel" aria-pressed="false">
+            <span class="scenario-icon"><svg class="icon" aria-hidden="true"><use href="#icon-train"></use></svg></span>
+            <span class="scenario-copy"><strong>车站问路</strong><small lang="ja">駅で道を聞く</small></span>
+          </button>
+          <button type="button" class="scenario-button" data-scenario="intro" aria-pressed="false">
+            <span class="scenario-icon"><svg class="icon" aria-hidden="true"><use href="#icon-person"></use></svg></span>
+            <span class="scenario-copy"><strong>初次见面</strong><small lang="ja">自己紹介</small></span>
+          </button>
+        </div>
+        <div class="sidebar-footer"><span class="mode-dot" aria-hidden="true"></span><span>作品集演示 · 内置情景练习</span></div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="topbar-copy">
+            <h1 id="scene-title">咖啡店点单</h1>
+            <p id="scene-description">你是顾客。用日语点一杯想喝的饮料。</p>
+          </div>
+          <div class="toolbar">
+            <label class="level-field">练习难度
+              <select id="level">
+                <option value="beginner">初级</option>
+                <option value="intermediate">进阶</option>
+              </select>
+            </label>
+            <button class="reset-button" id="reset" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#icon-reset"></use></svg>重新开始
+            </button>
+            <a class="review-jump" id="review-jump" href="#daily-review">今日复盘</a>
+            <a class="review-jump" href="../../../#work">返回作品集</a>
+          </div>
+        </header>
+
+        <div class="workspace-grid">
+          <section class="conversation panel" aria-labelledby="conversation-title">
+            <header class="panel-heading">
+              <div class="panel-title">
+                <h2 id="conversation-title">情景对话</h2>
+                <p class="panel-subtitle" id="partner-label">你与咖啡店店员</p>
+              </div>
+              <button class="audio-toggle" id="autoplay" type="button" aria-pressed="true">
+                <svg class="icon" aria-hidden="true"><use href="#icon-sound"></use></svg><span>自动朗读</span>
+              </button>
+            </header>
+            <div class="messages" id="messages" role="log" aria-label="对话消息" aria-live="polite"></div>
+            <footer class="composer">
+              <p class="speech-status" id="speech-status" role="status"></p>
+              <div class="composer-actions">
+                <button class="mic-button" id="mic" type="button" aria-pressed="false">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-mic"></use></svg><span>开始说话</span>
+                </button>
+                <form class="text-form" id="text-form">
+                  <label class="sr-only" for="message">输入日语</label>
+                  <input id="message" type="text" placeholder="或输入日语…" maxlength="400" autocomplete="off" lang="ja">
+                  <button class="send-button" id="send" type="submit" aria-label="发送">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-send"></use></svg>
+                  </button>
+                </form>
+              </div>
+              <p class="composer-note" id="composer-note">说完后会自动发送，也可以再次点击麦克风结束。</p>
+            </footer>
+          </section>
+
+          <aside class="coach" aria-label="练习辅助">
+            <section class="panel coach-panel" aria-labelledby="coach-title">
+              <div class="coach-heading">
+                <h2 id="coach-title">表达提示</h2>
+                <p>点击参考说法可填入输入框。</p>
+              </div>
+              <div class="feedback" id="feedback" aria-live="polite"></div>
+              <div class="suggestions" id="suggestions"></div>
+            </section>
+            <section class="panel phrase-panel" aria-labelledby="phrase-title">
+              <div class="coach-heading">
+                <h2 id="phrase-title">常用句</h2>
+                <p>点击播放日语读音。</p>
+              </div>
+              <ul class="phrase-list" id="phrases"></ul>
+            </section>
+          </aside>
+        </div>
+
+        <section class="panel review-panel" id="daily-review" aria-labelledby="review-title" tabindex="-1">
+          <header class="review-heading">
+            <h2 id="review-title">今日复盘</h2>
+            <p id="review-summary" role="status">完成一轮对话后自动整理。</p>
+          </header>
+          <ul class="review-topics" id="review-topics" aria-label="今日讨论主题" hidden></ul>
+          <p class="review-empty" id="review-empty">用语音或文字完成一轮练习，复盘会自动出现在这里。</p>
+          <div id="review-content" hidden>
+            <div class="review-tabs" role="tablist" aria-label="复盘内容">
+              <button type="button" id="review-tab-grammar" data-review-tab="grammar" role="tab" aria-controls="review-grammar" aria-selected="true">语法要点</button>
+              <button type="button" id="review-tab-highlights" data-review-tab="highlights" role="tab" aria-controls="review-highlights" aria-selected="false" tabindex="-1">口语亮点</button>
+              <button type="button" id="review-tab-mistakes" data-review-tab="mistakes" role="tab" aria-controls="review-mistakes" aria-selected="false" tabindex="-1">今日表现</button>
+              <button type="button" id="review-tab-vocabulary" data-review-tab="vocabulary" role="tab" aria-controls="review-vocabulary" aria-selected="false" tabindex="-1">词汇拓展</button>
+            </div>
+            <div class="review-tab-panel" id="review-grammar" role="tabpanel" aria-labelledby="review-tab-grammar" tabindex="0"></div>
+            <div class="review-tab-panel" id="review-highlights" role="tabpanel" aria-labelledby="review-tab-highlights" tabindex="0" hidden></div>
+            <div class="review-tab-panel" id="review-mistakes" role="tabpanel" aria-labelledby="review-tab-mistakes" tabindex="0" hidden></div>
+            <div class="review-tab-panel" id="review-vocabulary" role="tabpanel" aria-labelledby="review-tab-vocabulary" tabindex="0" hidden></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

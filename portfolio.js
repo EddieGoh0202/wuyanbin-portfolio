@@ -1,4 +1,17 @@
 const projectData={
+  'japanese-tutor': {
+    kicker: '09 / LANGUAGE LEARNING AGENT',
+    title: '日语口语练习室',
+    summary: '在三种日常情景中开口练习，把每一轮对话变成可以回看的学习材料。',
+    problem: '初学者背过常用句，却常在点单、问路或自我介绍时卡在第一句，也难以在对话结束后找回练过的表达。',
+    contribution: '设计咖啡店、车站与初次见面的练习流程，完成中日双语对话、表达提示、朗读、浏览器内复盘，以及可配置模型和录音转写的本地版本。',
+    solution: '选择场景和难度 → 输入日语或使用受支持的浏览器语音识别 → 查看回复、中文释义与参考表达 → 按语法、口语亮点、今日表现和词汇回看练习。',
+    result: '公开版使用项目内置的情景规则，在浏览器生成回复和复盘。复盘保存在当前浏览器。原项目的模型自由对话与服务端转写需要配置后端。',
+    links: [
+      { label: '直接体验', href: 'portfolio-assets/japanese-tutor/demo/index.html' },
+      { label: '查看演示报告', href: 'portfolio-assets/japanese-tutor/report.html' }
+    ]
+  },
   ludao: {
     kicker: '08 / LUDAO TINGYIN · LEARNING GAME',
     title: '鹭岛听音',
